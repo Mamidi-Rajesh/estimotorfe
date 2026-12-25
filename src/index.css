@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 23% 97.5%;   /* #F7F8FA off-white slate */
+    --foreground: 222 47% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 13%;
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 12% 40%;
+    --border: 220 16% 87%;
+    --input: 220 14% 80%;
+    --ring: 233 55% 51%;
+    --primary: 233 55% 51%;        /* #3B4BC8 indigo */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 228 48% 94%;
+    --secondary-foreground: 228 50% 26%;
+    --accent: 228 48% 94%;
+    --accent-foreground: 228 50% 26%;
+    --destructive: 17 88% 40%;     /* #C2410C */
+    --destructive-foreground: 0 0% 100%;
+    --warning: 36 72% 38%;         /* #A86A12 amber, AA on white */
+    --warning-foreground: 0 0% 100%;
+    --success: 152 60% 28%;
+    --success-foreground: 0 0% 100%;
+  }
+  .hc {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 15%;
+    --border: 0 0% 25%;
+    --input: 0 0% 20%;
+    --primary: 233 75% 35%;
+    --ring: 50 100% 45%;
+  }
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "tnum" 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .tabular-nums, td, th { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline-color: hsl(var(--ring)); }
+  h1 { letter-spacing: -0.012em; }
+}
+
+@layer utilities {
+  .animate-fade { animation: fade 140ms ease-out; }
+  .animate-pop { animation: pop 160ms cubic-bezier(.2,.8,.2,1); }
+  .scrollbar-thin { scrollbar-width: thin; }
+}
+
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pop { from { opacity: 0; transform: translate(-50%, -48%) scale(.98) } to { opacity: 1; transform: translate(-50%, -50%) scale(1) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation: none !important; transition: none !important; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; font-size: 11px; }
+  .print-area { padding: 0 !important; }
+  .shadow-card { box-shadow: none !important; }
+  table { page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  .print-break { page-break-before: always; }
+}
